@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iftar Bersama & Berbagi Takjil - LDK Al-Hayyan</title>
+    <link rel="icon" type="image/png" href="asset/Logo LDK-2024.png">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            teal: '#249D95',
+                            gold: '#BBB300',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                background: linear-gradient(to bottom, #ffffff, #e0f2fe, #d1fae5);
+            }
+        }
+
+        @layer utilities {
+            .text-gradient {
+                background: linear-gradient(to right, #249D95, #BBB300);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .bg-custom-gradient {
+                background: linear-gradient(to right, #249D95, #BBB300);
+            }
+
+            .hover-transform {
+                transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            }
+
+            .hover-transform:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(36, 157, 149, 0.4);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Splash Screen -->
+    <div id="splashScreen"
+        class="fixed inset-0 z-[10000] bg-brand-teal flex flex-col items-center justify-center transition-all duration-1000 ease-in-out">
+        <!-- Decorative subtle background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-20 -left-20 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl animate-pulse"
+                style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="z-10 flex flex-col items-center text-center px-6" id="splashContent">
+            <!-- Logo Box with slow bounce -->
+            <div class="bg-white p-5 rounded-3xl shadow-2xl mb-8 animate-bounce" style="animation-duration: 2.5s;">
+                <img src="asset/Logo LDK-2024.png" alt="Logo LDK" class="w-32 h-auto md:w-48 object-contain">
+            </div>
+
+            <!-- Tagline -->
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-wide opacity-0 translate-y-4"
+                style="text-shadow: 0 4px 10px rgba(0,0,0,0.1); animation: fadeUp 1s forwards 0.5s;">
+                LDK Al-Hayyan
+            </h1>
+            <p class="text-brand-gold text-lg md:text-xl font-medium italic opacity-0 translate-y-4"
+                style="animation: fadeUp 1s forwards 1s;">
+                "Menebar Manfaat, Merajut Ukhuwah di Bulan Penuh Berkah"
+            </p>
+
+            <!-- Loading Spinner -->
+            <div class="mt-12 flex flex-col items-center opacity-0" style="animation: fadeIn 1s forwards 1.5s;">
+                <div class="w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin"></div>
+                <span class="text-white/60 text-sm mt-3 tracking-widest uppercase">Memuat Agenda...</span>
+            </div>
+        </div>
+
+        <style>
+            @keyframes fadeUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                }
+            }
+        </style>
+    </div>
+
+    <!-- Navbar / Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4 sm:gap-6 divide-x divide-gray-200">
+                <!-- Presented By -->
+                <div class="flex flex-col gap-1">
+                    <span
+                        class="text-[8px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-none">Presented
+                        By</span>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <img src="asset/Logo LDK-2024.png" alt="Logo LDK Al-Hayyan"
+                            class="h-6 sm:h-8 md:h-10 w-auto object-contain">
+                        <img src="asset/LOGO UBD.png" alt="Logo UBD" class="h-6 sm:h-8 md:h-10 w-auto object-contain">
+                    </div>
+                </div>
+                <!-- Supported By -->
+                <div class="flex flex-col gap-1 pl-4 sm:pl-6">
+                    <span
+                        class="text-[8px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-none">Supported
+                        By</span>
+                    <div class="flex items-center">
+                        <img src="asset/Logo Yakesma [RiderGalau].png" alt="Logo Yakesma"
+                            class="h-6 sm:h-8 md:h-10 w-auto object-contain">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex gap-6 font-medium text-sm text-gray-600 items-center">
+                <a href="#hero" class="hover:text-brand-teal transition-colors">Beranda</a>
+                <a href="#agenda" class="hover:text-brand-teal transition-colors">Agenda</a>
+                <a href="#join" class="hover:text-brand-teal transition-colors">Daftar Bukber</a>
+                <a href="#cek-tiket" class="hover:text-brand-teal transition-colors">Cek Tiket</a>
+                <a href="#donasi" class="hover:text-brand-teal transition-colors">Donasi</a>
+                <!-- <a href="admin.php"
+                    class="text-brand-teal transition-colors font-bold bg-brand-teal/10 px-4 py-2 rounded-lg hover:bg-brand-teal/20">Admin</a> -->
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn"
+                class="md:hidden text-gray-600 hover:text-brand-teal focus:outline-none p-2 -mr-2">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu (Hidden by default) -->
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full left-0 transition-all duration-300 origin-top">
+            <nav class="flex flex-col px-6 py-4 space-y-4 font-medium text-gray-700">
+                <a href="#hero" class="mobile-link block hover:text-brand-teal transition-colors">Beranda</a>
+                <a href="#agenda" class="mobile-link block hover:text-brand-teal transition-colors">Agenda</a>
+                <a href="#join" class="mobile-link block hover:text-brand-teal transition-colors">Daftar Bukber</a>
+                <a href="#cek-tiket" class="mobile-link block hover:text-brand-teal transition-colors">Cek Tiket</a>
+                <a href="#donasi" class="mobile-link block hover:text-brand-teal transition-colors">Donasi</a>
+                <hr class="border-gray-100">
+                <a href="admin.php" class="mobile-link block text-brand-teal font-bold transition-colors">Halaman
+                    Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-20 pb-24 overflow-hidden">
+        <div class="container mx-auto px-4 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2 flex flex-col gap-6 text-center lg:text-left z-10">
+                <div
+                    class="inline-block px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal font-medium text-sm w-max mx-auto lg:mx-0 shadow-sm border border-brand-teal/20 mb-2">
+                    ✨ Ramadan Mubarak 1447 H
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2 mx-auto lg:mx-0">
+                    <div
+                        class="flex flex-col items-center bg-white border border-brand-teal/20 rounded-xl px-3 py-2 sm:px-4 sm:py-3 shadow-sm min-w-[70px] sm:min-w-[80px]">
+                        <span id="cdDays" class="text-2xl sm:text-3xl font-black text-brand-teal">00</span>
+                        <span
+                            class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">Hari</span>
+                    </div>
+                    <span class="text-lg font-bold text-gray-300">:</span>
+                    <div
+                        class="flex flex-col items-center bg-white border border-brand-teal/20 rounded-xl px-3 py-2 sm:px-4 sm:py-3 shadow-sm min-w-[70px] sm:min-w-[80px]">
+                        <span id="cdHours" class="text-2xl sm:text-3xl font-black text-brand-teal">00</span>
+                        <span
+                            class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">Jam</span>
+                    </div>
+                    <span class="text-lg font-bold text-gray-300">:</span>
+                    <div
+                        class="flex flex-col items-center bg-white border border-brand-teal/20 rounded-xl px-3 py-2 sm:px-4 sm:py-3 shadow-sm min-w-[70px] sm:min-w-[80px]">
+                        <span id="cdMins" class="text-2xl sm:text-3xl font-black text-brand-teal">00</span>
+                        <span
+                            class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider mt-1">Menit</span>
+                    </div>
+                    <span class="text-lg font-bold text-gray-300">:</span>
+                    <div
+                        class="flex flex-col items-center bg-brand-teal/5 border border-brand-teal/20 rounded-xl px-3 py-2 sm:px-4 sm:py-3 shadow-sm min-w-[70px] sm:min-w-[80px]">
+                        <span id="cdSecs" class="text-2xl sm:text-3xl font-black text-brand-gold">00</span>
+                        <span
+                            class="text-[10px] sm:text-xs font-bold text-brand-teal uppercase tracking-wider mt-1">Detik</span>
+                    </div>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mt-2">
+                    <span class="text-gradient">Iftar Bersama</span> <br />
+                    <span class="text-gray-900">& Berbagi Takjil</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Buka Puasa & Berbagi Takjil Bersama Keluarga Besar LDK Al-Hayyan dan Mahasiswa Muslim Univ Budi
+                    Darma. Mari pererat silaturahmi dan raih berkah Ramadan bersama.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-4">
+                    <a href="#join"
+                        class="bg-custom-gradient text-white px-8 py-4 rounded-xl font-bold text-lg hover-transform text-center shadow-lg">
+                        Join Bukber
+                    </a>
+                    <a href="#donasi"
+                        class="bg-white text-brand-teal border-2 border-brand-teal px-8 py-4 rounded-xl font-bold text-lg hover-transform text-center hover:bg-brand-teal/5 transition-colors">
+                        Sedekah Ramadan
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative z-10">
+                <!-- Carousel Container -->
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl group w-full max-w-sm md:max-w-md mx-auto aspect-[4/5]"
+                    id="heroCarousel">
+                    <div
+                        class="absolute inset-0 bg-custom-gradient opacity-0 group-hover:opacity-20 transition-opacity duration-300 z-10 pointer-events-none">
+                    </div>
+
+                    <!-- Slides Wrapper -->
+                    <div class="flex transition-transform duration-500 ease-out h-full w-full" id="carouselTrack"
+                        style="transform: translateX(0%);">
+                        <!-- Slide 1 -->
+                        <div class="min-w-full h-full flex-shrink-0 flex items-center justify-center bg-gray-100">
+                            <img src="asset/flyer_bukber_ldk_2026.jpg" alt="Flyer Bukber 1" loading="lazy"
+                                class="w-full h-full object-contain">
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="min-w-full h-full flex-shrink-0 flex items-center justify-center bg-brand-teal/10">
+                            <img src="asset/flyer_bukber_ldk2_2026.jpg" alt="Flyer Bukber 2" loading="lazy"
+                                id="slide2Img" class="w-full h-full object-contain blur-md transition-all duration-700">
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="min-w-full h-full flex-shrink-0 flex items-center justify-center bg-brand-gold/10">
+                            <img src="asset/flyer_bukber_ldk_2026.jpg" alt="Flyer Bukber 3" loading="lazy"
+                                class="w-full h-full object-contain">
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <button id="prevSlide"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-teal w-10 h-10 rounded-full flex items-center justify-center shadow-md z-20 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <button id="nextSlide"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-teal w-10 h-10 rounded-full flex items-center justify-center shadow-md z-20 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </button>
+
+                    <!-- Indicators -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                        <button
+                            class="carousel-dot w-3 h-3 rounded-full bg-white shadow-sm transition-all bg-opacity-100 scale-110"
+                            data-index="0"></button>
+                        <button
+                            class="carousel-dot w-3 h-3 rounded-full bg-white shadow-sm transition-all bg-opacity-50 hover:bg-opacity-75"
+                            data-index="1"></button>
+                        <button
+                            class="carousel-dot w-3 h-3 rounded-full bg-white shadow-sm transition-all bg-opacity-50 hover:bg-opacity-75"
+                            data-index="2"></button>
+                    </div>
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-gold/20 rounded-full blur-2xl -z-10"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-teal/20 rounded-full blur-2xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Public Stats Section -->
+    <section class="py-12 bg-white relative z-20 -mt-10">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div
+                class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center justify-around transform hover:-translate-y-1 transition-transform duration-300">
+
+                <!-- Stat: Total Pendaftar -->
+                <div
+                    class="flex items-center gap-6 w-full justify-center md:border-r md:border-gray-100 pb-8 md:pb-0 border-b md:border-b-0 border-gray-100">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-brand-teal/10 flex items-center justify-center text-brand-teal shadow-inner">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Total Pendaftar</p>
+                        <h4 class="text-4xl md:text-5xl font-extrabold text-gray-900 flex items-baseline gap-2">
+                            <span id="publicTotalPeserta">20</span><span class="text-lg text-brand-teal">+</span>
+                        </h4>
+                        <p class="text-xs text-brand-teal font-medium mt-1">Orang Siap Meramaikan</p>
+                    </div>
+                </div>
+
+                <!-- Stat: Total Donasi -->
+                <div class="flex items-center gap-6 w-full justify-center pt-2 md:pt-0">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shadow-inner">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Total Donasi</p>
+                        <h4 class="text-3xl md:text-4xl font-extrabold text-gray-900" id="publicTotalDonasi">Rp 100.000
+                        </h4>
+                        <p class="text-xs text-brand-gold font-medium mt-1">Terkumpul untuk Takjil</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Agenda Section -->
+    <section id="agenda" class="py-20 bg-white/60 backdrop-blur-md relative border-y border-white/50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Detail <span
+                        class="text-gradient">Agenda</span></h2>
+                <div class="w-24 h-1 bg-custom-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Date -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 text-center hover-transform group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-2 bg-custom-gradient transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-brand-teal/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-teal">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Hari & Tanggal</h3>
+                    <p class="text-brand-teal font-semibold text-xl">Rabu</p>
+                    <p class="text-gray-600">11 Maret 2026</p>
+                </div>
+
+                <!-- Time -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 text-center hover-transform group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-2 bg-custom-gradient transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-brand-gold/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-gold">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Waktu</h3>
+                    <p class="text-gray-600 font-medium">Pukul 17.00 - 19.30 WIB</p>
+                </div>
+
+                <!-- Location -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 text-center hover-transform group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-2 bg-custom-gradient transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-brand-teal/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-teal">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Lokasi</h3>
+                    <p class="text-gray-600 font-medium">Aula Lantai 6<br />Univ Budi Darma</p>
+                </div>
+
+                <!-- Events -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 text-center hover-transform group relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-2 bg-custom-gradient transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300">
+                    </div>
+                    <div
+                        class="w-16 h-16 bg-brand-gold/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-gold">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Rangkaian Acara</h3>
+                    <ul class="text-sm text-gray-600 text-left list-disc list-inside bg-gray-50 p-3 rounded-lg mb-3">
+                        <li>Berbagi Takjil</li>
+                        <li>Kultum</li>
+                        <li>Buka Puasa Bersama</li>
+                        <li>Silaturahmi</li>
+                    </ul>
+                    <div class="text-left bg-brand-teal/5 p-3 rounded-lg border border-brand-teal/10">
+                        <p class="text-xs font-bold text-brand-teal uppercase mb-0.5">Penceramah Kultum</p>
+                        <p class="text-sm font-semibold text-gray-800">Bapak Ilhamsyah, M.Pd</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Bukber Form -->
+    <section id="join" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 lg:px-8 max-w-4xl">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 relative overflow-hidden border border-gray-100">
+                <!-- Decorative Circle -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-custom-gradient opacity-10 rounded-bl-[100px] -z-10">
+                </div>
+
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Form <span class="text-gradient">Join
+                            Bukber</span></h2>
+                    <p class="text-gray-600 mb-6">Silakan isi formulir di bawah ini untuk mendaftarkan diri Anda.</p>
+
+                    <!-- Info HTM & Benefit -->
+                    <div
+                        class="bg-brand-teal/5 p-6 rounded-2xl border border-brand-teal/20 text-left flex flex-col md:flex-row gap-6 justify-between items-center w-full max-w-2xl mx-auto">
+                        <div class="text-center md:text-left">
+                            <p class="text-sm font-bold text-brand-teal uppercase tracking-wider mb-1">Infaq Iftar per
+                                Paket</p>
+                            <p class="text-3xl font-extrabold text-gray-900">Seikhlasnya</p>
+                        </div>
+                        <div class="w-px h-16 bg-gray-200 hidden md:block"></div>
+                        <div class="w-full h-px bg-gray-200 block md:hidden"></div>
+                        <div>
+                            <p class="text-sm font-bold text-brand-teal uppercase tracking-wider mb-2">Benefit Acara</p>
+                            <ul class="text-gray-700 font-medium space-y-2">
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Kajian Kultum
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Takjil
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Silaturahmi
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Quota Card -->
+                    <div id="quotaCard"
+                        class="bg-blue-50 border border-blue-200 rounded-2xl p-4 mt-6 flex items-center justify-center gap-3 transition-all">
+                        <svg class="w-8 h-8 text-blue-500 animate-pulse" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 7a4 4 0 100-8 4 4 0 000 8z"></path>
+                        </svg>
+                        <div class="text-left">
+                            <p class="text-sm font-bold text-blue-800 uppercase tracking-wider mb-1">Sisa Kuota
+                                Pendaftar</p>
+                            <p class="text-2xl font-extrabold text-blue-900 leading-none"><span id="sisaKuota">50</span>
+                                <span class="text-base font-medium text-blue-700">dari 50 Orang</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="space-y-6" id="formBukber">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- NPM -->
+                        <div>
+                            <label for="npm" class="block text-sm font-medium text-gray-700 mb-2">NPM</label>
+                            <input type="text" id="npm" name="npm" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition-all"
+                                placeholder="Masukkan NPM Anda">
+                        </div>
+                        <!-- Nama -->
+                        <div>
+                            <label for="nama" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition-all"
+                                placeholder="Nama lengkap Anda">
+                        </div>
+                    </div>
+
+                    <div class="w-full">
+                        <!-- Angkatan -->
+                        <label for="angkatan" class="block text-sm font-medium text-gray-700 mb-2">Angkatan</label>
+                        <input type="number" id="angkatan" name="angkatan" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition-all"
+                            placeholder="Contoh: 2023">
+                    </div>
+
+                    <!-- Pilihan Infaq -->
+                    <div class="mt-6">
+                        <label class="block text-sm font-semibold text-gray-800 mb-3">Apakah Anda Ingin
+                            Ber-Infaq?</label>
+                        <div class="flex gap-6">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="pilihan_infaq" value="ya" checked
+                                    class="w-5 h-5 text-brand-teal focus:ring-brand-teal border-gray-300 transition-all cursor-pointer">
+                                <span
+                                    class="text-gray-700 font-medium group-hover:text-brand-teal transition-colors">Ya,
+                                    Ingin Ber-Infaq</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="radio" name="pilihan_infaq" value="tidak"
+                                    class="w-5 h-5 text-brand-teal focus:ring-brand-teal border-gray-300 transition-all cursor-pointer">
+                                <span
+                                    class="text-gray-700 font-medium group-hover:text-brand-teal transition-colors">Tidak,
+                                    Lanjut Daftar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pembayaran (QRIS) -->
+                    <div id="qrisSection"
+                        class="mt-6 p-6 bg-gray-50 rounded-2xl border border-gray-200 transition-all duration-300">
+                        <label class="block text-sm font-semibold text-gray-800 mb-4 text-center">Scan QRIS untuk
+                            Penyaluran Infaq</label>
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                            <div class="bg-white p-4 rounded-xl shadow-md">
+                                <img src="asset/QRIS.jpeg" alt="QRIS Pembayaran"
+                                    class="w-48 h-auto object-contain mx-auto rounded-lg">
+                            </div>
+                            <div class="w-full md:w-auto">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Upload Bukti
+                                    Pembayaran</label>
+                                <input type="file" id="bukti" name="bukti" accept="image/*" class="w-full text-sm text-gray-500
+                                file:mr-4 file:py-2 file:px-4
+                                file:rounded-full file:border-0
+                                file:text-sm file:font-semibold
+                                file:bg-brand-teal/10 file:text-brand-teal
+                                hover:file:bg-brand-teal/20 transition-all" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-6">
+                        <button type="submit" id="btnSubmitBukber"
+                            class="bg-custom-gradient text-white px-10 py-4 rounded-xl font-bold text-lg hover-transform w-full md:w-auto shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+                            Submit Pendaftaran
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cek Tiket Section -->
+    <section id="cek-tiket" class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="container mx-auto px-4 lg:px-8 max-w-xl">
+            <div class="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-teal/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-brand-gold/10 rounded-full blur-2xl"></div>
+
+                <h2 class="text-3xl font-bold text-gray-900 mb-2 relative z-10">Cek <span
+                        class="text-gradient">Tiket</span> Bukber</h2>
+                <p class="text-gray-600 mb-8 relative z-10">Masukkan NPM Anda untuk melihat kode tiket pendaftaran yang
+                    sudah terdaftar.</p>
+
+                <form id="formCekTiket" class="relative z-10">
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <input type="text" id="cekNpm" name="npm" placeholder="Masukkan NPM Anda" required
+                            class="w-full sm:w-auto flex-1 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-teal focus:border-brand-teal outline-none transition-all text-center sm:text-left">
+                        <button type="submit"
+                            class="bg-brand-teal text-white px-8 py-3 rounded-xl font-bold hover:bg-teal-600 transition-colors shadow-md w-full sm:w-auto">
+                            Cek Kode
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Result Container -->
+                <div id="cekTiketResult" class="mt-8 hidden relative z-10">
+                    <div id="cekTiketSuccess"
+                        class="hidden flex-col items-center bg-green-50 p-6 rounded-2xl border border-green-200 shadow-sm">
+                        <svg class="w-12 h-12 text-green-500 mb-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-gray-700 font-medium mb-1">Tiket ditemukan atas nama:</p>
+                        <p id="cekTiketNama" class="text-lg font-bold text-gray-900 mb-4">-</p>
+
+                        <div class="bg-white px-6 py-3 rounded-xl border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors group"
+                            onclick="navigator.clipboard.writeText(document.getElementById('cekTiketKode').innerText); alert('Kode berhasil disalin!')">
+                            <p class="text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wider">Kode Tiket Anda
+                            </p>
+                            <p id="cekTiketKode"
+                                class="text-2xl font-extrabold text-brand-teal font-mono group-hover:scale-105 transition-transform inline-block">
+                                -</p>
+                            <p class="text-[10px] text-gray-400 mt-1">(Klik untuk menyalin)</p>
+                        </div>
+                    </div>
+
+                    <div id="cekTiketError"
+                        class="hidden flex-col items-center bg-red-50 p-6 rounded-2xl border border-red-200 shadow-sm">
+                        <svg class="w-12 h-12 text-red-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p id="cekTiketErrorMsg" class="text-red-600 font-semibold items-center text-center">Tiket tidak
+                            ditemukan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donasi Section -->
+    <section id="donasi" class="py-20 bg-custom-gradient relative">
+        <div class="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center bg-white rounded-3xl overflow-hidden shadow-2xl">
+                <!-- Image Side -->
+                <div
+                    class="lg:w-2/5 md:p-12 p-8 bg-gray-50 flex flex-col items-center justify-center border-r border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Scan untuk <span
+                            class="text-gradient">Donasi</span></h3>
+                    <div class="bg-white p-4 rounded-2xl shadow-lg mb-4">
+                        <img src="asset/QRIS.jpeg" alt="QRIS Donasi" class="w-64 h-auto object-contain rounded-xl">
+                    </div>
+                    <p class="text-sm text-gray-500 font-medium text-center">A.n. LDK Al-Hayyan</p>
+                </div>
+                <!-- Text Side -->
+                <div class="lg:w-3/5 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                    <div class="mb-8">
+                        <svg class="w-12 h-12 text-brand-teal/40 mb-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z">
+                            </path>
+                        </svg>
+                        <p class="text-xl md:text-2xl font-medium text-gray-800 italic leading-relaxed">
+                            "Perumpamaan (nafkah yang dikeluarkan oleh) orang-orang yang menafkahkan hartanya di jalan
+                            Allah adalah serupa dengan sebutir benih yang menumbuhkan tujuh bulir, pada tiap-tiap bulir
+                            seratus biji. Allah melipatgandakan (ganjaran) bagi siapa yang Dia kehendaki. Dan Allah Maha
+                            Luas (karunia-Nya) lagi Maha Mengetahui."
+                        </p>
+                        <p class="text-brand-teal font-bold mt-4 md:text-lg">— QS. Al-Baqarah: 261</p>
+                    </div>
+                    <div class="bg-brand-gold/10 border-l-4 border-brand-gold p-6 rounded-r-lg">
+                        <p class="text-lg font-bold text-gray-900 leading-snug">
+                            "Seluruh Hasil Donasi akan digunakan untuk Program Berbagi Takjil Ramadan"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maps Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Lokasi <span
+                        class="text-gradient">Acara</span></h2>
+                <div class="w-24 h-1 bg-custom-gradient mx-auto rounded-full"></div>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl h-96 border border-gray-100 relative">
+                <!-- Using an iframe embed for Lembaga Dakwah Kampus Al-Hayyan -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15928.31835313904!2d98.6756209!3d3.5701198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131003f9e495b%3A0xd7a73abe922effb3!2sLembaga%20Dakwah%20Kampus%20Al-Hayyan!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-gray-900 text-white min-h-[300px] flex flex-col justify-between pt-16 pb-8 border-t-4 border-brand-teal relative overflow-hidden">
+        <!-- Floating shapes -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-brand-teal/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-40 h-40 bg-brand-gold/20 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 lg:px-8 z-10 flex-grow">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center text-center md:text-left">
+
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-4 bg-white/5 p-4 rounded-xl mb-4 backdrop-blur-sm">
+                        <img src="asset/Logo LDK-2024.png" alt="Logo LDK" class="h-16 w-auto bg-white p-1 rounded-lg">
+                        <img src="asset/Logo Yakesma [RiderGalau].png" alt="Logo Yakesma"
+                            class="h-16 w-auto bg-white p-1 rounded-lg">
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <h3
+                        class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-teal to-brand-gold mb-4">
+                        LDK Al-Hayyan</h3>
+                    <p class="text-gray-400 text-sm max-w-sm text-center">
+                        Lembaga Dakwah Kampus Universitas Budi Darma.<br />Menebar manfaat, merajut ukhuwah di bulan
+                        suci Ramadan.
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end">
+                    <h4 class="text-lg font-semibold text-white mb-4">Mari Terhubung</h4>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-teal transition-colors text-white">
+                            <!-- Instagram Icon -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-teal transition-colors text-white">
+                            <!-- Youtube Icon -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full text-center mt-12 pt-8 border-t border-white/10 z-10">
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 LDK Al-Hayyan. All rights reserved. <br />
+                <span class="text-xs inline-flex items-center gap-2 mt-2">
+                    Dibuat dengan kesungguhan untuk Agenda Ramadan.
+                    <span class="text-gray-600">&bull;</span>
+                    <a href="admin.php" class="hover:text-brand-teal transition-colors">Admin Login</a>
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Result Modal -->
+    <div id="resultModal"
+        class="fixed inset-0 z-[100] bg-gray-900/60 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full text-center relative transform scale-95 transition-transform duration-300"
+            id="modalContent">
+            <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Pendaftaran Berhasil!</h3>
+            <p class="text-gray-600 mb-6">Berikut adalah kode tiket Anda. Harap <span
+                    class="font-bold text-brand-teal">SIMPAN</span> atau <span
+                    class="font-bold text-brand-teal">SCREENSHOT</span> kode ini untuk verifikasi kehadiran.</p>
+
+            <div class="bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl p-6 mb-4 cursor-pointer hover:bg-gray-100 transition-colors group"
+                onclick="navigator.clipboard.writeText(document.getElementById('generatedCode').innerText); alert('Kode berhasil disalin!')">
+                <p class="text-sm font-medium text-gray-500 mb-2 uppercase tracking-wide">Kode Unik Anda</p>
+                <div class="text-3xl font-extrabold tracking-widest text-brand-teal group-hover:scale-110 transition-transform inline-block"
+                    id="generatedCode">
+                    LDK-XXXX
+                </div>
+                <p class="text-xs text-brand-teal mt-3 font-medium">(Klik untuk menyalin)</p>
+            </div>
+
+            <!-- Reminder Info -->
+            <div
+                class="relative overflow-hidden bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-200 p-5 mb-8 text-left rounded-2xl shadow-md transform transition-all">
+                <!-- Decorative element -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-red-100/50 rounded-bl-full pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                    <div
+                        class="bg-red-100 p-3 rounded-xl text-red-500 shrink-0 shadow-sm mx-auto sm:mx-0 ring-4 ring-white">
+                        <svg class="w-8 h-8 animate-bounce" style="animation-duration: 2s;" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="text-center sm:text-left pt-1">
+                        <h4
+                            class="text-red-700 font-extrabold text-base mb-2 uppercase tracking-wide flex items-center justify-center sm:justify-start gap-2">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            Himbauan Kehadiran
+                        </h4>
+                        <p class="text-sm text-gray-800 font-medium leading-relaxed">
+                            Peserta diharap hadir tepat waktu pada pukul
+                            <span
+                                class="inline-block bg-red-100 text-red-700 font-black px-2 py-0.5 rounded border border-red-300 shadow-sm mx-1 transform hover:scale-105 transition-transform text-base">18.00
+                                WIB</span>
+                            di <strong class="text-gray-900 border-b-2 border-red-400">Aula Lantai 6 Univ Budi
+                                Darma</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeModal()"
+                class="bg-custom-gradient text-white w-full py-4 rounded-xl font-bold text-lg hover-transform shadow-lg">
+                Selesai
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const formBukber = document.getElementById('formBukber');
+        const resultModal = document.getElementById('resultModal');
+        const modalContent = document.getElementById('modalContent');
+        const generatedCodeEl = document.getElementById('generatedCode');
+
+        // --- Toggle QRIS Section Logic ---
+        const radioInfaqRadios = document.querySelectorAll('input[name="pilihan_infaq"]');
+        const qrisSection = document.getElementById('qrisSection');
+        const buktiInput = document.getElementById('bukti');
+
+        radioInfaqRadios.forEach(radio => {
+            radio.addEventListener('change', function () {
+                if (this.value === 'ya') {
+                    qrisSection.classList.remove('hidden');
+                    buktiInput.setAttribute('required', 'required'); // Wajib upload jika pilih Ya
+                } else {
+                    qrisSection.classList.add('hidden');
+                    buktiInput.removeAttribute('required'); // opsional/jangan dipaksa jika pilih Tidak
+                    buktiInput.value = ''; // Reset file jika tadinya memilih Ya tapi diganti jadi Tidak
+                }
+            });
+        });
+
+        // --- Cek Tiket Logic ---
+        const formCekTiket = document.getElementById('formCekTiket');
+        const cekTiketResult = document.getElementById('cekTiketResult');
+        const cekTiketSuccess = document.getElementById('cekTiketSuccess');
+        const cekTiketError = document.getElementById('cekTiketError');
+        const cekTiketErrorMsg = document.getElementById('cekTiketErrorMsg');
+        const cekTiketNama = document.getElementById('cekTiketNama');
+        const cekTiketKode = document.getElementById('cekTiketKode');
+
+        if (formCekTiket) {
+            formCekTiket.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const btnSubmit = formCekTiket.querySelector('button[type="submit"]');
+                const origText = btnSubmit.innerText;
+                btnSubmit.innerText = 'Mencari...';
+                btnSubmit.disabled = true;
+
+                cekTiketResult.classList.add('hidden');
+                cekTiketSuccess.classList.add('hidden');
+                cekTiketError.classList.add('hidden');
+                cekTiketSuccess.classList.remove('flex');
+                cekTiketError.classList.remove('flex');
+
+                const npm = document.getElementById('cekNpm').value;
+
+                try {
+                    const response = await fetch('cek_tiket_api.php?npm=' + encodeURIComponent(npm));
+                    const result = await response.json();
+
+                    cekTiketResult.classList.remove('hidden');
+
+                    if (result.success) {
+                        cekTiketNama.innerText = result.data.nama;
+                        cekTiketKode.innerText = result.data.kode_tiket;
+                        cekTiketSuccess.classList.remove('hidden');
+                        cekTiketSuccess.classList.add('flex');
+                    } else {
+                        cekTiketErrorMsg.innerText = result.message || 'Tiket tidak ditemukan.';
+                        cekTiketError.classList.remove('hidden');
+                        cekTiketError.classList.add('flex');
+                    }
+                } catch (error) {
+                    cekTiketResult.classList.remove('hidden');
+                    cekTiketErrorMsg.innerText = 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+                    cekTiketError.classList.remove('hidden');
+                    cekTiketError.classList.add('flex');
+                } finally {
+                    btnSubmit.innerText = origText;
+                    btnSubmit.disabled = false;
+                }
+            });
+        }
+
+        formBukber.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = formBukber.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Memproses...';
+            submitBtn.disabled = true;
+
+            try {
+                const formData = new FormData(formBukber);
+                const response = await fetch('proses_daftar.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    generatedCodeEl.innerText = result.kode_tiket;
+
+                    // Show modal with animation
+                    resultModal.classList.remove('hidden');
+                    resultModal.classList.add('flex');
+
+                    // Small delay to allow display flex to apply before opacity transition
+                    setTimeout(() => {
+                        resultModal.classList.remove('opacity-0');
+                        modalContent.classList.remove('scale-95');
+                        modalContent.classList.add('scale-100');
+                    }, 10);
+                } else {
+                    alert('Pendaftaran Gagal: ' + (result.message || 'Terjadi kesalahan pada server'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan jaringan. Silakan coba lagi.');
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function closeModal() {
+            resultModal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+
+            setTimeout(() => {
+                resultModal.classList.remove('flex');
+                resultModal.classList.add('hidden');
+                formBukber.reset();
+            }, 300);
+        }
+
+        // --- Carousel Logic for Hero Section ---
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let slideInterval;
+
+        function updateCarousel() {
+            // Move track
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-opacity-50');
+                    dot.classList.add('bg-opacity-100', 'scale-110');
+                } else {
+                    dot.classList.add('bg-opacity-50');
+                    dot.classList.remove('bg-opacity-100', 'scale-110');
+                }
+            });
+        }
+
+        function goNext() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+            resetInterval();
+        }
+
+        function goPrev() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+            resetInterval();
+        }
+
+        // Event Listeners for buttons
+        nextBtn.addEventListener('click', goNext);
+        prevBtn.addEventListener('click', goPrev);
+
+        // Event Listeners for dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                currentSlide = parseInt(e.target.dataset.index);
+                updateCarousel();
+                resetInterval();
+            });
+        });
+
+        // Auto slide
+        function startInterval() {
+            slideInterval = setInterval(goNext, 5000); // 5 seconds per slide
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Initialize auto slide
+        startInterval();
+        // --- Logic for Public Stats ---
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        };
+
+        // Base dummy values
+        const BASE_PESERTA = 20;
+        const BASE_DONASI = 100000;
+
+        let currentPeserta = 0;
+        let currentDonasi = 0;
+
+        function animateValue(obj, start, end, duration, isCurrency = false) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentVal = Math.floor(progress * (end - start) + start);
+
+                obj.innerHTML = isCurrency ? formatRupiah(currentVal) : currentVal;
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        async function fetchPublicStats(isInitial = false) {
+            try {
+                // Remove auth check strictly for public stats route if needed, 
+                // but since it's just fetching the public get_public_stats, 
+                // we'll use a new action or modify the existing call
+                const res = await fetch('stats_api.php');
+                const data = await res.json();
+
+                if (data.success) {
+                    // Penjumlahan Data Default + Data Real Database
+                    const dataRealPeserta = parseInt(data.total_peserta || 0);
+                    const finalPeserta = BASE_PESERTA + dataRealPeserta;
+                    const finalDonasi = BASE_DONASI + parseInt(data.total_donasi || 0);
+
+                    const elPeserta = document.getElementById('publicTotalPeserta');
+                    const elDonasi = document.getElementById('publicTotalDonasi');
+
+                    if (isInitial) {
+                        // Animasi berawal dari 0 ke hasil penjumlahan akhir saat baru dibuka
+                        animateValue(elPeserta, 0, finalPeserta, 1500);
+                        animateValue(elDonasi, 0, finalDonasi, 1500, true);
+                    } else {
+                        // Jika saat realtime berubah, update angkanya
+                        if (currentPeserta !== finalPeserta) {
+                            animateValue(elPeserta, currentPeserta, finalPeserta, 1000);
+                        }
+                        if (currentDonasi !== finalDonasi) {
+                            animateValue(elDonasi, currentDonasi, finalDonasi, 1000, true);
+                        }
+                    }
+
+                    // --- Realtime Quota Logic ---
+                    const MAX_QUOTA = 50;
+                    const remainingQuota = MAX_QUOTA - dataRealPeserta; // Calculate remaining quota from the actual DB list
+
+                    const elSisaKuota = document.getElementById('sisaKuota');
+                    if (elSisaKuota) {
+                        elSisaKuota.innerText = Math.max(0, remainingQuota);
+                    }
+
+                    const btnSubmitBukber = document.getElementById('btnSubmitBukber');
+                    const quotaCard = document.getElementById('quotaCard');
+
+                    if (btnSubmitBukber) {
+                        if (remainingQuota <= 0) {
+                            btnSubmitBukber.disabled = true;
+                            btnSubmitBukber.innerText = 'Mohon Maaf, Kuota Penuh';
+                            btnSubmitBukber.classList.remove('bg-custom-gradient', 'hover-transform');
+                            btnSubmitBukber.classList.add('bg-gray-400');
+
+                            if (quotaCard) {
+                                quotaCard.classList.remove('bg-blue-50', 'border-blue-200');
+                                quotaCard.classList.add('bg-red-50', 'border-red-200');
+                                quotaCard.querySelector('svg').classList.remove('text-blue-500', 'animate-pulse');
+                                quotaCard.querySelector('svg').classList.add('text-red-500');
+                                quotaCard.querySelector('p.text-blue-800').classList.replace('text-blue-800', 'text-red-800');
+                                quotaCard.querySelector('p.text-blue-900').classList.replace('text-blue-900', 'text-red-900');
+                                quotaCard.querySelector('span.text-blue-700').classList.replace('text-blue-700', 'text-red-700');
+                            }
+                        } else {
+                            btnSubmitBukber.disabled = false;
+                            btnSubmitBukber.innerText = 'Submit Pendaftaran';
+                            btnSubmitBukber.classList.remove('bg-gray-400');
+                            btnSubmitBukber.classList.add('bg-custom-gradient', 'hover-transform');
+
+                            if (quotaCard) {
+                                quotaCard.classList.add('bg-blue-50', 'border-blue-200');
+                                quotaCard.classList.remove('bg-red-50', 'border-red-200');
+                                quotaCard.querySelector('svg').classList.add('text-blue-500', 'animate-pulse');
+                                quotaCard.querySelector('svg').classList.remove('text-red-500');
+                                quotaCard.querySelector('p.text-red-800')?.classList.replace('text-red-800', 'text-blue-800');
+                                quotaCard.querySelector('p.text-red-900')?.classList.replace('text-red-900', 'text-blue-900');
+                                quotaCard.querySelector('span.text-red-700')?.classList.replace('text-red-700', 'text-blue-700');
+                            }
+                        }
+                    }
+
+                    // Memproses slide 2 blur
+                    const slide2Img = document.getElementById('slide2Img');
+                    if (slide2Img && data.slide2_blur !== undefined) {
+                        if (parseInt(data.slide2_blur) === 1) {
+                            if (!slide2Img.classList.contains('blur-md')) {
+                                slide2Img.classList.add('blur-md');
+                            }
+                        } else {
+                            slide2Img.classList.remove('blur-md');
+                        }
+                    }
+
+                    // Update state agar pada interval selanjutnya tidak beranimasi dari 0 lagi
+                    currentPeserta = finalPeserta;
+                    currentDonasi = finalDonasi;
+                }
+            } catch (e) {
+                console.error("Gagal mengambil data statistik publik:", e);
+            }
+        }
+
+        // Jalankan fetch saat baru load
+        fetchPublicStats(true);
+
+        // Cek update baru setiap 10 detik
+        setInterval(() => fetchPublicStats(false), 10000);
+
+        // --- Splash Screen Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splashScreen');
+
+            // Sembunyikan scroll selama splash aktif
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                // Animasi menghilang (fade out)
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+                splash.style.transform = 'scale(1.05)';
+
+                setTimeout(() => {
+                    // Hapus elemen dari DOM
+                    splash.remove();
+                    // Kembalikan scroll
+                    document.body.style.overflow = '';
+                }, 1000);
+            }, 3000); // 5 Detik timer
+        });
+
+        // --- Mobile Menu Toggle Logic ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                // Hamburger icon
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+            } else {
+                // Cross (X) icon
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+            });
+        });
+
+        // --- Countdown Timer Logic ---
+        function initCountdown() {
+            // Target Date: 11 Maret 2026, 17:00:00 WIB
+            const targetDate = new Date("March 11, 2026 17:00:00").getTime();
+
+            const timerInterval = setInterval(function () {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("cdDays").innerText = "00";
+                    document.getElementById("cdHours").innerText = "00";
+                    document.getElementById("cdMins").innerText = "00";
+                    document.getElementById("cdSecs").innerText = "00";
+                    return;
+                }
+
+                // Kalkulasi waktu untuk hari, jam, menit dan detik
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Update UI dengan padding nol (0) jika angka di bawah 10
+                document.getElementById("cdDays").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("cdHours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("cdMins").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("cdSecs").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }, 1000);
+        }
+
+        // Mulai Countdown
+        initCountdown();
+
+    </script>
+</body>
+
+</html>
